@@ -1,79 +1,227 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="ur" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>G Y Official</title>
+    <title>G Y S S - پروفیشنل ڈیجیٹل پلیٹ فارم</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
     <style>
+        :root {
+            --primary: #007bff;
+            --secondary: #25d366;
+            --accent: #ff3e3e;
+            --dark: #212529;
+            --light: #f8f9fa;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            text-align: center;
+            font-family: 'Poppins', 'Noto Nastaliq Urdu', serif;
             margin: 0;
-            padding: 20px;
-        }
-        .container {
-            background-color: white;
-            padding: 30 -px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            max-width: 500px;
-            margin: auto;
-        }
-        h1 {
+            background-color: var(--light);
             color: #333;
+            scroll-behavior: smooth;
         }
-        p {
-            color: #666;
+
+        /* نیویگیشن */
+        .navbar {
+            background: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
         }
-        .btn {
-            display: inline-block;
-            padding: 10px 20px;
-            margin: 10px;
-            background-color: #25d366;
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            margin-right: 20px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        /* ہیرو سیکشن */
+        .hero {
+            background: linear-gradient(rgba(0,123,255,0.8), rgba(0,212,255,0.8)), url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 15px; }
+
+        /* سروسز کارڈز */
+        .section-title { text-align: center; margin: 50px 0; font-size: 2.5rem; color: var(--dark); }
+
+        .container { max-width: 1100px; margin: auto; padding: 0 20px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover { transform: translateY(-10px); }
+        .card i { font-size: 3rem; color: var(--primary); margin-bottom: 20px; }
+
+        /* رابطہ فارم */
+        .contact-section { background: white; padding: 60px 0; margin-top: 50px; }
+
+        .contact-form {
+            max-width: 600px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        /* سوشل بٹنز */
+        .social-buttons {
+            margin: 40px 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .s-btn {
+            padding: 12px 25px;
+            border-radius: 50px;
             color: white;
             text-decoration: none;
-            border-radius: 5px;
             font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
         }
-        .share-btn {
-            background-color: #007bff;
-            cursor: pointer;
+
+        .whatsapp { background: #25d366; }
+        .youtube { background: #ff0000; }
+        .facebook { background: #1877f2; }
+
+        .s-btn:hover { opacity: 0.8; transform: scale(1.05); }
+
+        .main-btn {
+            background: var(--primary);
+            color: white;
+            padding: 15px 40px;
             border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* فوٹر */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
         }
     </style>
 </head>
 <body>
 
+<nav class="navbar">
+    <a href="#" class="logo">G Y S S</a>
+    <div class="nav-links">
+        <a href="#home">ہوم</a>
+        <a href="#services">خدمات</a>
+        <a href="#contact">رابطہ</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <h1>G Y S S میں خوش آمدید</h1>
+    <p>ہماری ویب سائٹ اب مکمل طور پر پروفیشنل اور جدید فیچرز سے لیس ہے۔</p>
+    <button class="main-btn" onclick="location.href='#contact'">رابطہ کریں</button>
+</section>
+
 <div class="container">
-    <h1>G Y Official</h1>
-    <p>خوش آمدید! یہ میری آفیشل ویب سائٹ ہے۔</p>
-    
-    <a href="https://whatsapp.com/channel/0029Vb5KTmj65yD2LNFOvn1I" class="btn">میزانِ نو واٹس ایپ چینل</a>
-    
-    <br>
-    
-    <button onclick="shareSite()" class="btn share-btn">ویب سائٹ شیئر کریں</button>
+    <h2 class="section-title">ہماری خدمات</h2>
+    <div class="grid" id="services">
+        <div class="card">
+            <i class="fas fa-code"></i>
+            <h3>ویب ڈیولپمنٹ</h3>
+            <p>ہم جدید ٹیکنالوجی کا استعمال کرتے ہوئے پروفیشنل ویب سائٹس بناتے ہیں۔</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-bullhorn"></i>
+            <h3>ڈیجیٹل مارکیٹنگ</h3>
+            <p>آپ کے برانڈ کو دنیا بھر میں پہچان دلانے کے لیے ہماری ٹیم حاضر ہے۔</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-users"></i>
+            <h3>کمیونٹی سپورٹ</h3>
+            <p>ہمارے واٹس ایپ گروپس اور چینلز کے ذریعے لوگوں کی مدد کرنا۔</p>
+        </div>
+    </div>
+
+    <h2 class="section-title">سوشل میڈیا پلیٹ فارمز</h2>
+    <div class="social-buttons">
+        <a href="https://whatsapp.com/channel/0029Vb5KTmj65yD2LNFOvn1I" class="s-btn whatsapp"><i class="fab fa-whatsapp"></i> واٹس ایپ</a>
+        <a href="#" class="s-btn youtube"><i class="fab fa-youtube"></i> یوٹیوب</a>
+        <a href="#" class="s-btn facebook"><i class="fab fa-facebook-f"></i> فیس بک</a>
+    </div>
 </div>
 
-<script>
-    function shareSite() {
-        if (navigator.share) {
-            navigator.share({
-                title: 'G Y Official',
-                text: 'میری ویب سائٹ وزٹ کریں:',
-                url: window.location.href
-            }).then(() => {
-                console.log('شیئر کر دیا گیا');
-            }).catch((error) => {
-                console.log('شیئر نہیں ہو سکا', error);
-            });
-        } else {
-            alert("آپ کا براؤزر شیئرنگ سپورٹ نہیں کرتا۔ لنک کاپی کر لیں۔");
-        }
-    }
-</script>
+<section class="contact-section" id="contact">
+    <div class="container">
+        <h2 class="section-title">ہم سے رابطہ کریں</h2>
+        <form class="contact-form">
+            <input type="text" placeholder="آپ کا نام" required>
+            <input type="email" placeholder="ای میل ایڈریس" required>
+            <textarea rows="5" placeholder="آپ کا پیغام" required></textarea>
+            <button type="submit" class="main-btn">پیغام بھیجیں</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 G Y S S - تمام حقوق محفوظ ہیں</p>
+    <p>تعمیر و ترقی کا ایک نیا سفر</p>
+</footer>
 
 </body>
 </html>
-
